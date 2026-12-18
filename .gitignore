@@ -1,0 +1,35 @@
+# Python environments, builds and caches
+/myenv/
+/env/
+/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.so
+*.dylib
+*.o
+*.dSYM/
+/build/
+/dist/
+.pytest_cache/
+.ruff_cache/
+.coverage*
+.vscode/
+.DS_Store
+.ipynb_checkpoints/
+.env
+*.lic
+
+# Native builds and generated experiment data
+/cfmaps/utils/src/born_again_dp/bornAgain*
+!/cfmaps/utils/src/born_again_dp/BornAgainDecisionTree.cpp
+!/cfmaps/utils/src/born_again_dp/BornAgainDecisionTree.h
+/cfmaps/utils/src/resources/datasets/*/*.train*.csv
+/cfmaps/utils/src/resources/datasets/*/*.test*.csv
+/cfmaps/utils/src/resources/forests/
+/experiments/results/
+/experiments/forests/
+/experiments/multinorms/
+*.out
+*.err
+.nps_*

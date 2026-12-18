@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cfmaps"
+version = "0.1.dev0"
+description = "Counterfactual Maps: What They Are and How to Find Them"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "LicenseRef-CF-Maps"
+license-files = ["LICENSE"]
+authors = [{name = "Awa Khouna"}, {name = "Julien Ferry"}, {name = "Thibaut Vidal"}]
+dependencies = [
+    "numpy==2.2.4", "scipy==1.15.2", "scikit-learn==1.6.1",
+    "pandas==2.2.3", "matplotlib==3.10.1", "joblib==1.4.2",
+]
+
+[project.optional-dependencies]
+experiments = ["dice-ml==0.12", "oceanpy==2.0.7", "gurobipy==13.0.0", "tqdm==4.67.3"]
+notebooks = ["ipykernel", "nbconvert"]
+test = ["pytest==8.3.5"]
+
+[project.urls]
+Repository = "https://github.com/vidalt/CF-Maps"
+Paper = "https://arxiv.org/abs/2602.09128"
+
+[tool.setuptools.packages.find]
+include = ["cfmaps*", "experiments", "third_party", "third_party.EECE"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"cfmaps.utils" = [
+    "src/born_again_dp/*.cpp", "src/born_again_dp/*.h", "src/born_again_dp/makefile",
+    "src/resources/datasets/README.txt", "src/resources/datasets/*/*.csv",
+]
+"cfmaps.utils.featureTweakPy" = ["README.md"]
+"third_party.EECE" = ["README.md", "CFGenerators-non-parallelized.py"]
+
+[tool.setuptools.exclude-package-data]
+"*" = ["*.so", "*.pyc", "*train*.csv", "*test*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

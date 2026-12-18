@@ -1,0 +1,10 @@
+include run_all_experiments.sh
+recursive-include tests *.py
+recursive-include examples *.ipynb
+recursive-include docs *.md
+prune experiments/results
+prune experiments/forests
+prune experiments/multinorms
+prune cfmaps/utils/src/resources/forests
+recursive-exclude cfmaps/utils/src/resources/datasets *train*.csv *test*.csv
+global-exclude *.py[cod] *.so *.o .DS_Store
